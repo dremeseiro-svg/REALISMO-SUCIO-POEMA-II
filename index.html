@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROYECTO BULD - REALISMO SUCIO II - NUDO GORDIANO - DANIEL REMESEIRO</title>
+    <style>
+        /* Base Reset & Configuration */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #000000;
+            line-height: 1.4;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .master-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            background-color: #ffffff;
+        }
+
+        /* --- ENCABEZADO PROYECTO BULD --- */
+        .project-header {
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        .project-title {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: 2px;
+            margin: 0 0 3px 0;
+            color: #000000;
+        }
+
+        .project-subtitle {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            color: #000000; 
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        /* --- ESTRUCTURA DEL POEMA --- */
+        .poem-container {
+            width: 100%;
+            margin: 10px 0 15px 0;
+            padding: 15px 20px;
+            background-color: #ffffff;
+            border-left: 3px solid #000000;
+        }
+
+        .poem-title {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 4px;
+            border-bottom: 1.5px solid #000000;
+            padding-bottom: 4px;
+        }
+
+        .poem-subtitle {
+            font-size: 12px;
+            font-style: italic;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: #333333;
+        }
+
+        .poem-body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.5;
+            color: #000000;
+        }
+
+        .poem-body .verse-group {
+            margin-bottom: 10px;
+        }
+
+        /* --- BLOQUE DE IMAGEN Y DETALLES --- */
+        .photo-page {
+            width: 100%;
+            margin-bottom: 15px;
+            background-color: #ffffff;
+        }
+
+        .photo-page-bg {
+            width: 100%;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .photo-wrapper {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            line-height: 0;
+        }
+
+        .photo-wrapper img {
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            max-height: 32vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 9px;
+            font-family: Arial, sans-serif;
+            letter-spacing: 1px;
+            line-height: 1;
+            pointer-events: none;
+            z-index: 25;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+        }
+
+        .photo-details-block {
+            width: 100%;
+            margin-top: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5px 4px 5px;
+            border-bottom: 1.5px solid #000000;
+        }
+
+        .photo-details-left-spacer {
+            width: 28px; 
+        }
+
+        .photo-title-center {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #000000;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .zoom-icon-btn {
+            background-color: #000000;
+            width: 28px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 3px;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+
+        .zoom-icon-btn svg {
+            width: 12px;
+            height: 12px;
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* PIE MAESTRO BULD */
+        .contact-section {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1.5px solid #000000;
+        }
+
+        .unified-footer-box {
+            text-align: center;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            color: #000000;
+            line-height: 1.5;
+            letter-spacing: 0.5px;
+        }
+
+        .unified-footer-box a {
+            color: #000000;
+            text-decoration: none;
+        }
+
+        /* BOTÓN WEB ACCIONES */
+        .web-actions-container {
+            text-align: center;
+            margin: 15px 0 5px 0;
+        }
+
+        .btn-pdf {
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            padding: 10px 24px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content-wrapper {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .lightbox-img-container {
+            position: relative;
+            max-width: 95vw;
+            max-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #000000;
+            font-size: 45px;
+            font-weight: 100;
+            cursor: pointer;
+            line-height: 1;
+            z-index: 10000;
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 30px; 
+            color: #000000;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            text-align: center;
+            width: 100%;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        /* AJUSTES STRICTOS PARA IMPRESIÓN EN 1 PÁGINA */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 8mm 10mm 8mm 10mm;
+            }
+            
+            body { 
+                background-color: #ffffff !important; 
+            }
+
+            .master-container {
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+            
+            .web-actions-container, .lightbox, .zoom-icon-btn, .photo-details-left-spacer { 
+                display: none !important; 
+            }
+
+            .poem-container {
+                border-left: 2px solid #000000 !important;
+                margin: 8px 0 12px 0 !important;
+                padding: 10px 15px !important;
+            }
+
+            .photo-wrapper img {
+                max-height: 38vh !important;
+            }
+
+            .contact-section {
+                margin-top: 10px !important;
+                padding-top: 8px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="master-container">
+        
+        <!-- ENCABEZADO -->
+        <header class="project-header">
+            <h1 class="project-title">PROYECTO BULD</h1>
+            <div class="project-subtitle">REALISMO SUCIO II</div>
+        </header>
+
+        <!-- POEMA -->
+        <div class="poem-container">
+            <div class="poem-title">POEMA II · NUDO GORDIANO</div>
+            <div class="poem-subtitle">(o el machetazo necesario)</div>
+            
+            <div class="poem-body">
+                <div class="verse-group">
+                    Hay un nudo que no crece en la tierra<br>
+                    ni se cosecha como los garbanzos,<br>
+                    un nudo que no te aprieta la garganta<br>
+                    cuando la vida se pone tonta.<br>
+                    No sirve para atar un caballo en la dehesa<br>
+                    ni para que un tipo con traje de los domingos<br>
+                    se encasquete una corbata.
+                </div>
+                <div class="verse-group">
+                    Hablo de ese nudo gordiano que llevamos dentro,<br>
+                    una maraña de dudas, tonterías y mandangas<br>
+                    que se te van acumulando con las décadas.
+                </div>
+                <div class="verse-group">
+                    Cuando te das cuenta<br>
+                    de que llevarlo a cuestas es una pérdida de tiempo infame,<br>
+                    te dejas de sutilezas de salón:
+                </div>
+                <div class="verse-group">
+                    desenfundas la espada,<br>
+                    le das un tajo limpio de arriba abajo<br>
+                    y a otra cosa, mariposa,<br>
+                    que la vida es corta<br>
+                    y hay muchas batallas que celebrar.
+                </div>
+            </div>
+        </div>
+
+        <!-- MUESTRA DE IMAGEN -->
+        <div class="photo-page">
+            <div class="photo-page-bg">
+                <div class="photo-container">
+                    <div class="photo-wrapper" onclick="openLightbox()">
+                        <img id="main-img" src="image1.jpg" alt="PROYECTO BULD - REALISMO SUCIO - POEMA II NUDO GORDIANO">
+                        <div class="watermark">© Daniel Remeseiro</div>
+                    </div>
+                </div>
+            </div>
+            <div class="photo-details-block">
+                <div class="photo-details-left-spacer"></div>
+                <div class="photo-title-center" id="main-img-title">PROYECTO BULD - REALISMO SUCIO - POEMA II NUDO GORDIANO</div>
+                <div class="zoom-icon-btn" onclick="openLightbox()">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- PIE MAESTRO OFICIAL -->
+        <footer class="contact-section">
+            <div class="unified-footer-box">
+                <a href="mailto:dremeseiro@gmail.com">dremeseiro@gmail.com</a> | 
+                <a href="https://wa.me/" target="_blank">WhatsApp</a> | 
+                <a href="https://www.danielremeseiro.es" target="_blank">www.danielremeseiro.es</a><br>
+                © Daniel Remeseiro · PROYECTO BULD · REALISMO SUCIO II · POEMA II NUDO GORDIANO<br>
+                A Coruña · Agosto 2026
+            </div>
+        </footer>
+
+        <!-- BOTÓN IMPRIMIR -->
+        <div class="web-actions-container">
+            <button class="btn-pdf" onclick="window.print()">Guardar PDF</button>
+        </div>
+
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="lightbox" onclick="closeLightboxOnBg(event)">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox-content-wrapper">
+            <div class="lightbox-img-container">
+                <img id="lightbox-img" class="lightbox-img" src="" alt="">
+            </div>
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <script>
+        function openLightbox() {
+            const img = document.getElementById('main-img');
+            const title = document.getElementById('main-img-title');
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-caption').innerText = title.innerText;
+            document.getElementById('lightbox').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeLightboxOnBg(event) {
+            if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-content-wrapper')) {
+                closeLightbox();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>
